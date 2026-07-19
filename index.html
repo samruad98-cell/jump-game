@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang='th'><head><meta charset='UTF-8'><title>Jump Game</title>
+<style>body{margin:0;background:#87ceeb;overflow:hidden}canvas{display:block;margin:auto;background:#9be7ff;border:3px solid #000}</style>
+</head><body><canvas id='game' width='800' height='400'></canvas><script>
+const c=document.getElementById('game'),x=c.getContext('2d');let level=1,side=1;
+let p={x:50,y:300,w:30,h:30,vx:0,vy:0,g:false},k={};
+onkeydown=e=>k[e.key]=1;onkeyup=e=>k[e.key]=0;
+const m={"1-1":{platforms:[{x:0,y:350,w:800,h:50},{x:220,y:280,w:150,h:20}],door:{x:760,y:300,w:30,h:50}},
+"1-2":{platforms:[{x:0,y:350,w:800,h:50},{x:420,y:250,w:160,h:20}],door:{x:760,y:300,w:30,h:50}},
+"2-1":{platforms:[{x:0,y:350,w:800,h:50},{x:300,y:200,w:180,h:20}],door:{x:760,y:300,w:30,h:50}},
+"2-2":{platforms:[{x:0,y:350,w:800,h:50},{x:150,y:250,w:150,h:20},{x:500,y:180,w:150,h:20}],door:{x:760,y:300,w:30,h:50}}};
+function u(){p.vx=0;if(k.ArrowLeft)p.vx=-5;if(k.ArrowRight)p.vx=5;if(k[" "]&&p.g){p.vy=-12;p.g=false;}p.x+=p.vx;p.vy+=.5;p.y+=p.vy;p.g=false;let a=m[level+"-"+side];
+for(let q of a.platforms){if(p.x+p.w>q.x&&p.x<q.x+q.w&&p.y+p.h>q.y&&p.y+p.h<q.y+25&&p.vy>=0){p.y=q.y-p.h;p.vy=0;p.g=true;}}
+if(p.x>800){p.x=0;side=side%2+1;} if(p.x<-30){p.x=770;side=side==1?2:1;}
+let d=a.door;if(p.x+p.w>d.x&&p.x<d.x+d.w&&p.y+p.h>d.y){level++;side=1;p.x=50;p.y=300;if(level>2){alert("ชนะเกม!");level=1;}}}
+function d(){x.clearRect(0,0,800,400);let a=m[level+"-"+side];x.fillStyle="green";for(let q of a.platforms)x.fillRect(q.x,q.y,q.w,q.h);x.fillStyle="gold";x.fillRect(a.door.x,a.door.y,a.door.w,a.door.h);x.fillStyle="red";x.fillRect(p.x,p.y,p.w,p.h);x.fillStyle="black";x.font="20px Arial";x.fillText("Level "+level+" Side "+side,20,30);}
+(function l(){u();d();requestAnimationFrame(l)})();</script></body></html>
